@@ -141,27 +141,33 @@
   .hero-title {
     font-family: 'Playfair Display', serif;
     font-weight: 600;
-    font-size: clamp(2.2rem, 6vw, 4.4rem);
+    font-size: clamp(2.4rem, 7vw, 4.8rem);
     color: var(--cream);
-    line-height: 1.1;
-    margin-bottom: 1.4rem;
+    line-height: 1.05;
+    margin-bottom: 0.8rem;
     letter-spacing: 0.01em;
   }
 
-  .hero-title em {
-    font-style: italic;
-    color: var(--rose);
+  .hero-subtitle {
+    font-family: 'Playfair Display', serif;
     font-weight: 400;
+    font-size: clamp(1.1rem, 2.4vw, 1.6rem);
+    color: var(--cream);
+    margin-bottom: 1.8rem;
+    opacity: 0.85;
+    letter-spacing: 0.02em;
   }
 
   .hero-sub {
-    font-family: 'Cormorant Garamond', serif;
-    font-style: italic;
-    font-size: clamp(1rem, 2vw, 1.3rem);
+    font-family: 'Crimson Text', serif;
+    font-size: clamp(1rem, 1.6vw, 1.15rem);
     color: var(--ash);
     max-width: 540px;
     margin: 0 auto 3rem;
+    line-height: 1.6;
   }
+
+  .hero-sub em { font-style: italic; }
 
   .hero-enter {
     display: inline-block;
@@ -227,17 +233,15 @@
   }
 
   .intro p {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(1.05rem, 1.6vw, 1.2rem);
+    font-family: 'Crimson Text', serif;
+    font-size: clamp(1rem, 1.4vw, 1.1rem);
     color: var(--cream);
-    margin-bottom: 1.4rem;
+    margin-bottom: 1.2rem;
+    line-height: 1.75;
     opacity: 0.92;
   }
 
-  .intro p em {
-    color: var(--rose);
-    font-style: italic;
-  }
+  .intro p em { font-style: italic; }
 
   /* ---------- ARCHIVE GRID ---------- */
   .archive {
@@ -326,11 +330,10 @@
   }
 
   .artifact-rep {
-    font-family: 'Cormorant Garamond', serif;
-    font-style: italic;
-    font-size: 1rem;
+    font-family: 'Crimson Text', serif;
+    font-size: 0.98rem;
     color: var(--ash);
-    line-height: 1.5;
+    line-height: 1.55;
   }
 
   .artifact-open {
@@ -447,12 +450,11 @@
   }
 
   .modal-rep {
-    font-family: 'Cormorant Garamond', serif;
-    font-style: italic;
-    font-size: 1.05rem;
-    color: var(--rose);
+    font-family: 'Crimson Text', serif;
+    font-size: 1.02rem;
+    color: var(--ash);
     margin-bottom: 1.6rem;
-    line-height: 1.5;
+    line-height: 1.6;
   }
 
   .modal-section-h {
@@ -689,14 +691,33 @@
     opacity: 0.9;
   }
 
-  .statement-wrap p:first-of-type::first-letter {
-    font-family: 'Playfair Display', serif;
-    font-size: 3.4rem;
-    float: left;
-    line-height: 0.9;
-    padding: 0.4rem 0.8rem 0 0;
+  .statement-wrap p em { font-style: italic; }
+
+  /* AI image disclosure */
+  .disclosure {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem 1rem;
+    border-top: 1px solid rgba(184,149,91,0.15);
+    text-align: left;
+  }
+
+  .disclosure-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.35em;
     color: var(--gold);
-    font-style: italic;
+    text-transform: uppercase;
+    margin-bottom: 0.8rem;
+    opacity: 0.75;
+  }
+
+  .disclosure p {
+    font-family: 'Crimson Text', serif;
+    font-size: 0.92rem;
+    color: var(--ash);
+    line-height: 1.65;
+    opacity: 0.85;
   }
 
   /* ---------- AUDIO TOGGLE ---------- */
@@ -760,30 +781,27 @@
 <header class="hero">
   <div class="hero-bg" aria-hidden="true"></div>
   <div class="hero-content">
-    <div class="hero-tag">Archive · Hong Kong · 1962 — </div>
-    <h1 class="hero-title">Room 2046<br/><em>An Archive of What Was Never Said</em></h1>
-    <p class="hero-sub">An interactive response to Wong Kar-wai's <em>In the Mood for Love</em> — seven artifacts from a romance that almost happens.</p>
+    <div class="hero-tag">Archive · Hong Kong · 1962</div>
+    <h1 class="hero-title">Room 2046</h1>
+    <div class="hero-subtitle">An Archive of What Was Never Said</div>
+    <p class="hero-sub">An interactive response to Wong Kar-wai's <em>In the Mood for Love</em>, built around the small objects and repeated moments that hold the film's emotions.</p>
     <a href="#archive" class="hero-enter">Enter the Hallway</a>
   </div>
 </header>
 
-<!-- ============ INTRO ============ -->
+<!-- ============ FOYER ============ -->
 <section id="intro">
   <div class="section-label">Foyer</div>
   <h2 class="section-title">A romance that almost happens</h2>
   <div class="section-divider"></div>
   <div class="intro">
-    <p>This is not a story. It is a <em>collection of evidence</em>: objects left behind by two people who loved each other carefully enough to never say so.</p>
-    <p>Click each artifact to read its fragment. After all six are seen, a final ritual unlocks below.</p>
+    <p>This project is not a normal plot summary. It is an archive of objects connected to Chow Mo-wan and Su Li-zhen, two people who grow close but never fully say what they feel.</p>
+    <p>Click each artifact to read a short fragment and analysis. After all six artifacts are viewed, the final secret will unlock.</p>
   </div>
 </section>
 
 <!-- ============ ARCHIVE ============ -->
 <section id="archive">
-  <div class="section-label">The Archive</div>
-  <h2 class="section-title">Six objects, one missed timing</h2>
-  <div class="section-divider"></div>
-
   <div class="archive">
     <div class="archive-grid" id="archive-grid"><!-- JS injects --></div>
   </div>
@@ -816,8 +834,8 @@
 
   <div class="seal-wrap">
     <p class="seal-locked" id="seal-locked-msg">
-      The hollow in the wall is not yet open.<br/>
-      Walk through the archive first.
+      After seeing the artifacts, you can leave something unsaid here.<br/>
+      Type a secret, seal it, and it will disappear.
     </p>
     <p class="seal-progress" id="seal-progress">0 / 6 artifacts viewed</p>
 
@@ -825,7 +843,7 @@
       <textarea
         class="seal-input"
         id="seal-input"
-        placeholder="Whisper something here that no one else needs to read…"
+        placeholder="Type something you do not need to say out loud."
         maxlength="500"
         disabled></textarea>
       <button type="submit" class="seal-btn" id="seal-btn" disabled>Seal it</button>
@@ -838,7 +856,7 @@
     </div>
 
     <p class="seal-final" id="seal-final">
-      Some things are remembered<br/>because they were never said.
+      Some things stay with us<br/>because they were never said.
     </p>
   </div>
 </section>
@@ -846,17 +864,25 @@
 <!-- ============ ARTIST STATEMENT ============ -->
 <section id="statement">
   <div class="section-label">Artist Statement</div>
-  <h2 class="section-title">On silence as form</h2>
+  <h2 class="section-title">Why I made this</h2>
   <div class="section-divider"></div>
 
   <div class="statement-wrap">
-    <p><em>Room 2046: An Archive of What Was Never Said</em> is my interactive response to <em>In the Mood for Love</em>. Rather than summarizing the film, I translate its emotional structure into a digital archive of objects. Each artifact holds a feeling that the characters cannot openly express: longing, restraint, loneliness, social judgment, and regret.</p>
+    <p>Room 2046: An Archive of What Was Never Said is my interactive response to <em>In the Mood for Love</em>. Instead of retelling the plot, I wanted to focus on the objects and repeated moments that carry the film's emotions: a hallway, a noodle container, a cheongsam pattern, a hotel key, a clock, a cigarette, and a sealed secret.</p>
 
-    <p>This project adapts that feeling into a browser experience. Users do not follow a traditional plot. Instead, they move through fragments, as if searching through a memory where the most important things are indirect. The dark reds, greens, golds, shadows, slow movement, and cramped framing echo the film's atmosphere of privacy under pressure.</p>
+    <p>What stands out to me most about the film is how much of it is built around restraint. Chow Mo-wan and Su Li-zhen discover that their spouses are having an affair, but their own relationship develops through hesitation instead of confession. They spend time together, rehearse conversations, pass each other in narrow spaces, and create private moments, but they are always aware of the world watching them.</p>
 
-    <p>The final sealed secret asks users to participate in the film's central gesture: keeping something unsaid. By typing a secret and watching it disappear, users experience how memory can be preserved through silence, ritual, and the objects left behind.</p>
+    <p>This project turns that feeling into a browser experience. The user does not move through a full story. Instead, they click through fragments, almost like looking through evidence of something that never fully happened. The dark reds, greens, golds, shadows, slow movement, and cramped framing are meant to echo the film's atmosphere without directly copying it.</p>
+
+    <p>The final interaction asks the user to type a secret and then erase it. For me, that connects to the ending of the film, where Chow whispers his secret into a hollow at Angkor Wat and seals it away. I wanted the website to end with that same idea: not every feeling becomes a confession, but that does not mean it disappears.</p>
   </div>
 </section>
+
+<!-- ============ AI IMAGE DISCLOSURE ============ -->
+<aside class="disclosure">
+  <div class="disclosure-label">A note on the images</div>
+  <p>The artifact images on this site were AI-generated. I used AI image generation because I wanted to take artistic liberty in designing a visual world that matched my interpretation of <em>In the Mood for Love</em>, rather than using direct film stills. I wrote and refined the image prompts, chose the visual style, and curated the final images so they would feel cohesive with the project's mood and themes.</p>
+</aside>
 
 <button class="audio-toggle" id="audio-toggle" aria-label="Toggle ambient sound">♪ Ambience: off</button>
 
@@ -875,49 +901,49 @@ const ARTIFACTS = [
     id: 1,
     title: "The Hallway That Watches",
     img: "assets/hallway.png",
-    represents: "The cramped apartment world where privacy barely exists and every encounter feels observed.",
-    poem: "Every door is almost closed, but never closed enough. In this hallway, footsteps become evidence before anything has happened.",
-    analysis: "The hallway turns romance into surveillance. Wong's use of doorways, corridors, and partial framing shows how desire is shaped by social pressure."
+    represents: "The cramped apartment world where privacy barely exists.",
+    poem: "Every door is almost closed, but never closed enough. In this hallway, even footsteps can start to feel like evidence.",
+    analysis: "The hallway shows how public Chow and Su's private lives really are. Wong often frames them through doors, corridors, and partial views, making their relationship feel watched before it even becomes a relationship."
   },
   {
     id: 2,
     title: "The Noodle Container",
     img: "assets/noodles.png",
     represents: "Routine, loneliness, and the repeated paths that bring Chow and Su together.",
-    poem: "She goes out for noodles because hunger is easier to admit than longing. The night repeats itself like it is waiting for a different ending.",
-    analysis: "The film builds emotion through repetition rather than confession. Ordinary movements become charged with longing through slow motion, music, and recurrence."
+    poem: "She goes out for noodles because it is easier than admitting she is lonely. The same walk happens again and again, but each time it feels slightly different.",
+    analysis: "The film builds emotion through repetition instead of direct confession. Small routines, like buying noodles or passing someone in the hallway, become charged because they keep happening at the edge of something unsaid."
   },
   {
     id: 3,
     title: "The Cheongsam Pattern",
     img: "assets/cheongsam.png",
-    represents: "Elegance, restraint, and emotional control.",
-    poem: "The pattern changes, but the posture does not. Her body carries time in silk, each dress another sentence she cannot say.",
-    analysis: "Su's cheongsams make inner feeling visible without spoken confession. Their beauty also suggests restriction, formality, and the pressure to remain composed."
+    represents: "Elegance, restraint, and the pressure to stay composed.",
+    poem: "The pattern changes, but her posture does not. Each dress marks time without needing to explain what she feels.",
+    analysis: "Su's cheongsams are beautiful, but they also suggest control and restriction. They make her emotions visible through style, color, and repetition, even when she says very little out loud."
   },
   {
     id: 4,
     title: "The Hotel Key Marked 2046",
     img: "assets/key-2046.png",
-    represents: "Temporary privacy outside the apartment's gossip and surveillance.",
-    poem: "A key is not permission, only possibility. Room 2046 opens onto a place where nothing must happen for everything to change.",
-    analysis: "The hotel room is both intimate and ethically tense. Chow and Su seek a private space, but they also refuse to become like their spouses."
+    represents: "A private room outside the apartment's gossip and surveillance.",
+    poem: "The key does not guarantee anything. It only opens a space where Chow and Su can be alone, and that possibility is already dangerous.",
+    analysis: "Room 2046 gives them privacy, but it also creates an ethical tension. They want a space away from everyone else, but they are also trying not to become like their spouses."
   },
   {
     id: 5,
     title: "The Clock That Misses Them",
     img: "assets/clock.png",
-    represents: "Delay, missed timing, and arriving too late.",
-    poem: "The clock does not stop them; it only lets them miss each other precisely. Every second arrives on time except the one they needed.",
-    analysis: "The film's elliptical editing skips many obvious dramatic moments. This makes time feel fragmented, as if memory preserves only hesitation and aftermath."
+    represents: "Delay, bad timing, and arriving too late.",
+    poem: "The clock keeps moving, but never in their favor. Every moment seems to arrive just before or just after the one they needed.",
+    analysis: "The film often skips the moments we expect to see and leaves us with what comes after. This makes time feel fragmented, like the relationship is remembered through hesitation, delay, and missed chances."
   },
   {
     id: 6,
     title: "The Lipstick-Stained Cigarette",
     img: "assets/cigarette.png",
-    represents: "Su's silent visit to Chow's apartment in Singapore and his delayed realization that she was there.",
-    poem: "She leaves no message, only ash. The cigarette says what the telephone could not: I was here, but not enough to stay.",
-    analysis: "The cigarette makes absence material. Wong turns a small object into proof of presence discovered too late."
+    represents: "Su's silent visit to Chow's apartment in Singapore.",
+    poem: "She leaves no message, only ash. The cigarette is how Chow realizes she was there after she has already gone.",
+    analysis: "This object turns absence into something physical. Wong makes one small detail carry the weight of a missed encounter, which fits the film's larger pattern of feelings being discovered too late."
   }
 ];
 
@@ -1014,7 +1040,7 @@ function updateSealLock() {
     sealForm.classList.remove('disabled');
     sealInput.disabled = false;
     sealBtn.disabled = false;
-    sealLockedMsg.innerHTML = 'The hollow has opened.<br/>Place something inside it that you do not need to be heard.';
+    sealLockedMsg.innerHTML = 'After seeing the artifacts, you can leave something unsaid here.<br/>Type a secret, seal it, and it will disappear.';
   }
 }
 
@@ -1074,7 +1100,7 @@ function sealSecret(text) {
 
   // Update the locked message
   setTimeout(() => {
-    sealLockedMsg.innerHTML = 'The hollow has been filled.<br/>What you wrote no longer exists in this page.';
+    sealLockedMsg.innerHTML = 'Your secret is gone from this page.';
   }, 3600);
 }
 
