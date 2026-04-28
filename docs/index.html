@@ -24,7 +24,7 @@
   html, body {
     background: var(--mahogany);
     color: var(--cream);
-    font-family: 'Crimson Text', 'Source Serif 4', serif;
+    font-family: 'Crimson Text', serif;
     line-height: 1.7;
     overflow-x: hidden;
     scroll-behavior: smooth;
@@ -39,7 +39,7 @@
     position: relative;
   }
 
-  /* Film grain overlay */
+  /* Film grain */
   body::before {
     content: "";
     position: fixed;
@@ -53,7 +53,6 @@
     animation: grain 1.2s steps(6) infinite;
   }
 
-  /* Soft vignette */
   body::after {
     content: "";
     position: fixed;
@@ -89,7 +88,7 @@
     50%      { box-shadow: 0 0 0 1px rgba(184,149,91,0.5), 0 12px 60px rgba(184,149,91,0.18); }
   }
 
-  /* ---------- HERO / HALLWAY ---------- */
+  /* ---------- HERO ---------- */
   .hero {
     position: relative;
     min-height: 100vh;
@@ -102,8 +101,7 @@
   }
 
   .hero-bg {
-    position: absolute;
-    inset: 0;
+    position: absolute; inset: 0;
     background-image: url("assets/hallway.png");
     background-size: cover;
     background-position: center;
@@ -114,16 +112,14 @@
 
   .hero-bg::after {
     content: "";
-    position: absolute;
-    inset: 0;
+    position: absolute; inset: 0;
     background:
       linear-gradient(180deg, rgba(10,6,6,0.7) 0%, rgba(10,6,6,0.3) 40%, rgba(10,6,6,0.85) 100%),
       radial-gradient(ellipse at center, transparent 30%, rgba(74,15,24,0.35) 100%);
   }
 
   .hero-content {
-    position: relative;
-    z-index: 2;
+    position: relative; z-index: 2;
     max-width: 760px;
     animation: fadeUp 1.6s ease-out;
   }
@@ -182,6 +178,7 @@
     transition: all 0.6s ease;
     background: rgba(31,17,16,0.4);
     backdrop-filter: blur(2px);
+    cursor: pointer;
   }
 
   .hero-enter:hover {
@@ -218,8 +215,7 @@
   }
 
   .section-divider {
-    width: 60px;
-    height: 1px;
+    width: 60px; height: 1px;
     background: var(--gold);
     margin: 0 auto 3rem;
     opacity: 0.5;
@@ -243,7 +239,34 @@
 
   .intro p em { font-style: italic; }
 
-  /* ---------- ARCHIVE GRID ---------- */
+  /* ---------- COUNTER ---------- */
+  .counter {
+    text-align: center;
+    margin: 0 auto 3rem;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.4em;
+    color: var(--gold);
+    text-transform: uppercase;
+    opacity: 0.85;
+  }
+  .counter-bar {
+    width: 120px;
+    height: 1px;
+    background: rgba(184,149,91,0.2);
+    margin: 0.8rem auto 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .counter-bar-fill {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 0%;
+    background: linear-gradient(90deg, var(--burgundy), var(--gold));
+    transition: width 1.4s ease;
+  }
+
+  /* ---------- ARCHIVE ---------- */
   .archive {
     max-width: 1200px;
     margin: 0 auto;
@@ -262,14 +285,39 @@
     border: 1px solid rgba(184,149,91,0.18);
     cursor: pointer;
     overflow: hidden;
-    transition: transform 0.7s cubic-bezier(.2,.7,.2,1), box-shadow 0.7s ease, border-color 0.7s ease;
-    animation: slowGlow 6s ease-in-out infinite;
+    transition: transform 0.7s cubic-bezier(.2,.7,.2,1), box-shadow 0.7s ease, border-color 0.7s ease, opacity 0.9s ease, filter 0.9s ease;
     text-align: left;
+    color: inherit;
   }
 
-  .artifact:hover {
+  .artifact.unlocked {
+    animation: slowGlow 6s ease-in-out infinite;
+  }
+
+  .artifact.unlocked:hover {
     transform: translateY(-6px);
     border-color: rgba(184,149,91,0.55);
+  }
+
+  .artifact.locked {
+    opacity: 0.32;
+    filter: grayscale(0.7) brightness(0.6);
+    cursor: not-allowed;
+  }
+
+  .artifact.locked:hover {
+    transform: translateY(-1px);
+  }
+
+  .artifact.hidden { display: none; }
+
+  .artifact.appearing {
+    animation: cardAppear 2.2s ease forwards;
+  }
+
+  @keyframes cardAppear {
+    0% { opacity: 0; transform: translateY(20px) scale(0.96); filter: blur(6px); }
+    100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
   }
 
   .artifact-img-wrap {
@@ -280,22 +328,20 @@
   }
 
   .artifact-img-wrap img {
-    width: 100%;
-    height: 100%;
+    width: 100%; height: 100%;
     object-fit: cover;
     filter: brightness(0.55) saturate(0.9) contrast(1.05);
     transition: filter 0.9s ease, transform 1.2s ease;
   }
 
-  .artifact:hover .artifact-img-wrap img {
+  .artifact.unlocked:hover .artifact-img-wrap img {
     filter: brightness(0.85) saturate(1.05) contrast(1.05);
     transform: scale(1.04);
   }
 
   .artifact-img-wrap::after {
     content: "";
-    position: absolute;
-    inset: 0;
+    position: absolute; inset: 0;
     background:
       linear-gradient(180deg, transparent 50%, rgba(10,6,6,0.85) 100%),
       radial-gradient(ellipse at center, transparent 50%, rgba(0,0,0,0.55) 100%);
@@ -313,6 +359,26 @@
     padding: 0.3rem 0.6rem;
     border: 1px solid rgba(184,149,91,0.3);
     z-index: 2;
+  }
+
+  .artifact-status {
+    position: absolute;
+    top: 1rem; right: 1rem;
+    z-index: 3;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    background: rgba(15,8,8,0.8);
+    padding: 0.3rem 0.6rem;
+    border: 1px solid rgba(184,149,91,0.3);
+    color: var(--ash);
+  }
+
+  .artifact.locked .artifact-status { color: var(--ash); }
+  .artifact.completed .artifact-status {
+    color: var(--gold);
+    border-color: var(--gold);
   }
 
   .artifact-body {
@@ -346,30 +412,11 @@
     opacity: 0.7;
   }
 
-  .artifact.viewed .artifact-num {
-    color: var(--rose);
-    border-color: var(--rose);
-  }
-
-  .artifact.viewed::before {
-    content: "✓";
-    position: absolute;
-    top: 1rem; right: 1rem;
-    z-index: 3;
-    color: var(--gold);
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.85rem;
-    background: rgba(15,8,8,0.8);
-    width: 26px; height: 26px;
-    display: flex; align-items: center; justify-content: center;
-    border: 1px solid rgba(184,149,91,0.4);
-    border-radius: 50%;
-  }
+  .artifact.locked .artifact-open { color: var(--ash); }
 
   /* ---------- MODAL ---------- */
   .modal-backdrop {
-    position: fixed;
-    inset: 0;
+    position: fixed; inset: 0;
     background: rgba(5,3,3,0.88);
     backdrop-filter: blur(6px);
     z-index: 100;
@@ -392,7 +439,7 @@
     max-width: 880px;
     width: 100%;
     max-height: 90vh;
-    overflow-y: auto;
+    overflow: hidden;
     position: relative;
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -401,9 +448,7 @@
     box-shadow: 0 30px 80px rgba(0,0,0,0.7), 0 0 0 1px rgba(74,15,24,0.4);
   }
 
-  .modal-backdrop.open .modal {
-    transform: scale(1);
-  }
+  .modal-backdrop.open .modal { transform: scale(1); }
 
   .modal-img {
     position: relative;
@@ -413,22 +458,25 @@
   }
 
   .modal-img img {
-    width: 100%;
-    height: 100%;
+    width: 100%; height: 100%;
     object-fit: cover;
     filter: brightness(0.7) saturate(0.95);
+    transition: filter 1.6s ease, transform 1.6s ease;
   }
+
+  .modal-img.dim img { filter: brightness(0.3) saturate(0.6) blur(3px); transform: scale(1.04); }
 
   .modal-img::after {
     content: "";
-    position: absolute;
-    inset: 0;
+    position: absolute; inset: 0;
     background: linear-gradient(180deg, transparent 60%, rgba(10,6,6,0.6) 100%);
+    pointer-events: none;
   }
 
   .modal-content {
     padding: 2.5rem 2.2rem;
     overflow-y: auto;
+    position: relative;
   }
 
   .modal-num {
@@ -445,16 +493,8 @@
     font-weight: 500;
     font-size: 1.7rem;
     color: var(--cream);
-    margin-bottom: 0.4rem;
+    margin-bottom: 1.2rem;
     line-height: 1.2;
-  }
-
-  .modal-rep {
-    font-family: 'Crimson Text', serif;
-    font-size: 1.02rem;
-    color: var(--ash);
-    margin-bottom: 1.6rem;
-    line-height: 1.6;
   }
 
   .modal-section-h {
@@ -463,7 +503,7 @@
     letter-spacing: 0.35em;
     color: var(--gold);
     text-transform: uppercase;
-    margin: 1.2rem 0 0.6rem;
+    margin: 1.4rem 0 0.6rem;
     opacity: 0.8;
   }
 
@@ -479,11 +519,57 @@
     opacity: 0.95;
   }
 
+  .modal-poem .later {
+    display: block;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 1.4s ease, transform 1.4s ease;
+    margin-top: 0.4rem;
+  }
+  .modal-poem .later.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .modal-analysis-wrap {
+    margin-top: 1.6rem;
+  }
+
   .modal-analysis {
     font-family: 'Crimson Text', serif;
     font-size: 1rem;
     color: var(--ash);
-    line-height: 1.7;
+    line-height: 1.75;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 1s ease, margin-top 0.8s ease, opacity 0.8s ease;
+    opacity: 0;
+    margin-top: 0;
+  }
+
+  .modal-analysis.open {
+    max-height: 600px;
+    opacity: 1;
+    margin-top: 0.6rem;
+  }
+
+  .read-note-btn {
+    background: transparent;
+    border: 1px solid rgba(184,149,91,0.4);
+    color: var(--gold);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    padding: 0.7rem 1.2rem;
+    cursor: pointer;
+    transition: all 0.5s ease;
+    margin-top: 0.4rem;
+  }
+  .read-note-btn:hover {
+    background: var(--burgundy);
+    color: var(--cream);
+    border-color: var(--cream);
   }
 
   .modal-close {
@@ -499,11 +585,117 @@
     transition: all 0.4s ease;
     z-index: 5;
   }
-
   .modal-close:hover {
     background: var(--burgundy);
     color: var(--cream);
     border-color: var(--cream);
+  }
+
+  /* ---------- INTERACTION ELEMENTS ---------- */
+  .interact-btn {
+    background: transparent;
+    border: 1px solid rgba(184,149,91,0.45);
+    color: var(--cream);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    padding: 0.8rem 1.4rem;
+    cursor: pointer;
+    transition: all 0.5s ease;
+    margin: 0.4rem 0.4rem 0 0;
+  }
+  .interact-btn:hover {
+    background: rgba(74,15,24,0.5);
+    border-color: var(--gold);
+  }
+  .interact-btn.primary {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+  .interact-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  /* Hallway "watched" overlay inside modal */
+  .watched-overlay {
+    position: absolute; inset: 0;
+    background: rgba(8,4,4,0.92);
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 1.2s ease;
+  }
+  .watched-overlay.fade { opacity: 0; pointer-events: none; }
+  .watched-overlay-inner {
+    position: relative;
+    width: 100%; height: 100%;
+  }
+  .watched-line {
+    position: absolute;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 0.95rem;
+    color: var(--ash);
+    opacity: 0;
+    animation: watchedLine 3.4s ease forwards;
+    text-shadow: 0 0 12px rgba(0,0,0,0.9);
+    white-space: nowrap;
+  }
+  @keyframes watchedLine {
+    0%   { opacity: 0; transform: translateY(0); }
+    25%  { opacity: 0.65; }
+    100% { opacity: 0; transform: translateY(-30px); filter: blur(4px); }
+  }
+
+  /* Clock waiting */
+  .clock-wait {
+    text-align: center;
+    padding: 1rem 0 0.4rem;
+  }
+  .clock-svg {
+    width: 80px; height: 80px;
+    margin: 0 auto;
+    display: block;
+    color: var(--gold);
+    opacity: 0.7;
+  }
+  .clock-hand {
+    transform-origin: 50% 50%;
+    animation: handSweep 6s linear forwards;
+  }
+  @keyframes handSweep {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  .clock-status {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: var(--ash);
+    margin-top: 0.8rem;
+    font-size: 1rem;
+    transition: opacity 0.6s ease;
+  }
+
+  /* Walk-again counter (noodles) */
+  .walk-counter {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    color: var(--ash);
+    margin-top: 0.6rem;
+    text-transform: uppercase;
+  }
+
+  /* Key choice prompt */
+  .key-prompt {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: var(--ash);
+    font-size: 0.95rem;
+    margin: 1rem 0 0.4rem;
   }
 
   /* ---------- SEAL SECRET ---------- */
@@ -513,6 +705,13 @@
       var(--mahogany);
     border-top: 1px solid rgba(184,149,91,0.15);
     border-bottom: 1px solid rgba(184,149,91,0.15);
+    transition: opacity 1.4s ease, filter 1.4s ease;
+  }
+
+  #seal.locked {
+    opacity: 0.35;
+    filter: grayscale(0.5) blur(0.8px);
+    pointer-events: none;
   }
 
   .seal-wrap {
@@ -527,26 +726,13 @@
     color: var(--ash);
     font-size: 1.1rem;
     margin-top: 1rem;
-    opacity: 0.8;
-  }
-
-  .seal-progress {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.7rem;
-    letter-spacing: 0.3em;
-    color: var(--gold);
-    margin-top: 1.2rem;
+    opacity: 0.85;
+    line-height: 1.5;
   }
 
   .seal-form {
     margin-top: 2.4rem;
     transition: opacity 0.6s ease;
-  }
-
-  .seal-form.disabled {
-    opacity: 0.35;
-    pointer-events: none;
-    filter: blur(1px);
   }
 
   .seal-input {
@@ -596,10 +782,7 @@
     letter-spacing: 0.5em;
   }
 
-  .seal-btn:disabled {
-    opacity: 0.4;
-    cursor: not-allowed;
-  }
+  .seal-btn:disabled { opacity: 0.4; cursor: not-allowed; }
 
   .seal-result {
     margin-top: 2rem;
@@ -624,12 +807,23 @@
     width: 100%; height: 100%;
     object-fit: cover;
     filter: brightness(0.6) saturate(0.85);
+    transition: filter 2.5s ease, transform 2.5s ease;
+  }
+
+  .seal-img-wrap.sealing img {
+    filter: brightness(0.15) saturate(0.4) blur(8px);
+    transform: scale(1.06);
   }
 
   .seal-img-wrap::after {
     content: "";
     position: absolute; inset: 0;
     background: radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,0.7) 100%);
+    transition: background 2s ease;
+  }
+
+  .seal-img-wrap.sealing::after {
+    background: radial-gradient(ellipse at center, rgba(0,0,0,0.4) 20%, rgba(0,0,0,0.95) 100%);
   }
 
   .seal-final {
@@ -645,7 +839,6 @@
 
   .seal-final.show { opacity: 1; }
 
-  /* Disappearing text animation */
   .vanish {
     animation: vanishText 2.4s ease forwards;
   }
@@ -675,6 +868,13 @@
   #statement {
     background: linear-gradient(180deg, var(--mahogany) 0%, #080404 100%);
     padding-bottom: 8rem;
+    transition: opacity 2s ease, filter 2s ease;
+  }
+
+  #statement.locked {
+    opacity: 0.18;
+    filter: blur(2px);
+    pointer-events: none;
   }
 
   .statement-wrap {
@@ -720,6 +920,28 @@
     opacity: 0.85;
   }
 
+  /* Ambient floating text (page-level) */
+  .ambient-text {
+    position: fixed;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: var(--ash);
+    pointer-events: none;
+    font-size: 1rem;
+    opacity: 0;
+    z-index: 200;
+    animation: ambientFade 4.5s ease forwards;
+    text-shadow: 0 0 12px rgba(0,0,0,0.85);
+    max-width: 320px;
+    text-align: center;
+  }
+  @keyframes ambientFade {
+    0%   { opacity: 0; transform: translateY(0); filter: blur(2px); }
+    20%  { opacity: 0.7; filter: blur(0); }
+    80%  { opacity: 0.55; }
+    100% { opacity: 0; transform: translateY(-50px); filter: blur(8px); }
+  }
+
   /* ---------- AUDIO TOGGLE ---------- */
   .audio-toggle {
     position: fixed;
@@ -760,6 +982,7 @@
     .modal {
       grid-template-columns: 1fr;
       max-height: 92vh;
+      overflow-y: auto;
     }
     .modal-img { min-height: 220px; aspect-ratio: 4/3; }
     .modal-content { padding: 1.8rem 1.4rem; }
@@ -768,7 +991,6 @@
     .seal-input { font-size: 1.05rem; }
   }
 
-  /* Scrollbar */
   ::-webkit-scrollbar { width: 8px; }
   ::-webkit-scrollbar-track { background: #0a0606; }
   ::-webkit-scrollbar-thumb { background: rgba(184,149,91,0.25); }
@@ -796,14 +1018,18 @@
   <div class="section-divider"></div>
   <div class="intro">
     <p>This project is not a normal plot summary. It is an archive of objects connected to Chow Mo-wan and Su Li-zhen, two people who grow close but never fully say what they feel.</p>
-    <p>Click each artifact to read a short fragment and analysis. After all six artifacts are viewed, the final secret will unlock.</p>
+    <p>The archive opens one artifact at a time. Move through them in order. Each one withholds something — sometimes a fragment, sometimes time, sometimes a choice — the way the film does.</p>
   </div>
 </section>
 
 <!-- ============ ARCHIVE ============ -->
 <section id="archive">
   <div class="archive">
-    <div class="archive-grid" id="archive-grid"><!-- JS injects --></div>
+    <div class="counter" id="counter">
+      <span id="counter-text">Fragments withheld · 0 / 7</span>
+      <div class="counter-bar"><div class="counter-bar-fill" id="counter-fill"></div></div>
+    </div>
+    <div class="archive-grid" id="archive-grid"></div>
   </div>
 </section>
 
@@ -811,24 +1037,14 @@
 <div class="modal-backdrop" id="modal" role="dialog" aria-modal="true" aria-hidden="true">
   <div class="modal">
     <button class="modal-close" id="modal-close" aria-label="Close">×</button>
-    <div class="modal-img"><img id="modal-img" src="" alt="" /></div>
-    <div class="modal-content">
-      <div class="modal-num" id="modal-num">№ 01 · Artifact</div>
-      <h3 class="modal-title" id="modal-title"></h3>
-      <p class="modal-rep" id="modal-rep"></p>
-
-      <div class="modal-section-h">Poetic Fragment</div>
-      <p class="modal-poem" id="modal-poem"></p>
-
-      <div class="modal-section-h">Analysis</div>
-      <p class="modal-analysis" id="modal-analysis"></p>
-    </div>
+    <div class="modal-img" id="modal-img-wrap"><img id="modal-img" src="" alt="" /></div>
+    <div class="modal-content" id="modal-content"></div>
   </div>
 </div>
 
 <!-- ============ SEAL SECRET ============ -->
-<section id="seal">
-  <div class="section-label">Final Ritual · Angkor Wat</div>
+<section id="seal" class="locked">
+  <div class="section-label">Final · Angkor Wat</div>
   <h2 class="section-title">Seal a Secret</h2>
   <div class="section-divider"></div>
 
@@ -837,9 +1053,8 @@
       After seeing the artifacts, you can leave something unsaid here.<br/>
       Type a secret, seal it, and it will disappear.
     </p>
-    <p class="seal-progress" id="seal-progress">0 / 6 artifacts viewed</p>
 
-    <form class="seal-form disabled" id="seal-form" autocomplete="off">
+    <form class="seal-form" id="seal-form" autocomplete="off">
       <textarea
         class="seal-input"
         id="seal-input"
@@ -856,13 +1071,13 @@
     </div>
 
     <p class="seal-final" id="seal-final">
-      Some things stay with us<br/>because they were never said.
+      Some things are remembered<br/>because they were never said.
     </p>
   </div>
 </section>
 
 <!-- ============ ARTIST STATEMENT ============ -->
-<section id="statement">
+<section id="statement" class="locked">
   <div class="section-label">Artist Statement</div>
   <h2 class="section-title">Why I made this</h2>
   <div class="section-divider"></div>
@@ -872,16 +1087,16 @@
 
     <p>What stands out to me most about the film is how much of it is built around restraint. Chow Mo-wan and Su Li-zhen discover that their spouses are having an affair, but their own relationship develops through hesitation instead of confession. They spend time together, rehearse conversations, pass each other in narrow spaces, and create private moments, but they are always aware of the world watching them.</p>
 
-    <p>This project turns that feeling into a browser experience. The user does not move through a full story. Instead, they click through fragments, almost like looking through evidence of something that never fully happened. The dark reds, greens, golds, shadows, slow movement, and cramped framing are meant to echo the film's atmosphere without directly copying it.</p>
+    <p>I wanted the website to behave the way the film does, not just describe it. The hallway should feel watched. The noodle walk should repeat. The clock should make you wait. The cigarette should appear after you have already moved on. The sealed secret should erase itself. The interaction is supposed to be the interpretation, not a separate layer on top of it.</p>
 
-    <p>The final interaction asks the user to type a secret and then erase it. For me, that connects to the ending of the film, where Chow whispers his secret into a hollow at Angkor Wat and seals it away. I wanted the website to end with that same idea: not every feeling becomes a confession, but that does not mean it disappears.</p>
+    <p>The dark reds, greens, golds, shadows, slow movement, and cramped framing are meant to echo the film's atmosphere without directly copying it. The final interaction, where you type a secret and then erase it, connects to the ending of the film, where Chow whispers his secret into a hollow at Angkor Wat and seals it away. I wanted the website to end with that same idea: not every feeling becomes a confession, but that does not mean it disappears.</p>
   </div>
 </section>
 
 <!-- ============ AI IMAGE DISCLOSURE ============ -->
 <aside class="disclosure">
-  <div class="disclosure-label">A note on the images</div>
-  <p>The artifact images on this site were AI-generated. I used AI image generation because I wanted to take artistic liberty in designing a visual world that matched my interpretation of <em>In the Mood for Love</em>, rather than using direct film stills. I wrote and refined the image prompts, chose the visual style, and curated the final images so they would feel cohesive with the project's mood and themes.</p>
+  <div class="disclosure-label">Image note</div>
+  <p>The archive images on this site were AI-generated. I used AI as a visual design tool because I wanted to shape the atmosphere, framing, and symbolic look of the project myself. I wrote and refined the prompts, chose the style, and used the images to build a visual world inspired by <em>In the Mood for Love</em> rather than directly reproducing film stills.</p>
 </aside>
 
 <button class="audio-toggle" id="audio-toggle" aria-label="Toggle ambient sound">♪ Ambience: off</button>
@@ -890,8 +1105,6 @@
   EALC 125 · Final Creative Project · For the things left in hallways
 </footer>
 
-<!-- Ambient audio (procedurally generated; no external files) -->
-
 <script>
 /* ============================================================
    ARTIFACT DATA
@@ -899,120 +1112,540 @@
 const ARTIFACTS = [
   {
     id: 1,
+    kind: 'hallway',
     title: "The Hallway That Watches",
     img: "assets/hallway.png",
-    represents: "The cramped apartment world where privacy barely exists.",
     poem: "Every door is almost closed, but never closed enough. In this hallway, even footsteps can start to feel like evidence.",
     analysis: "The hallway shows how public Chow and Su's private lives really are. Wong often frames them through doors, corridors, and partial views, making their relationship feel watched before it even becomes a relationship."
   },
   {
     id: 2,
+    kind: 'noodles',
     title: "The Noodle Container",
     img: "assets/noodles.png",
-    represents: "Routine, loneliness, and the repeated paths that bring Chow and Su together.",
-    poem: "She goes out for noodles because it is easier than admitting she is lonely. The same walk happens again and again, but each time it feels slightly different.",
+    poemVariants: [
+      "She goes out for noodles because it is easier than admitting she is lonely.",
+      "She steps out again. Same alley, same shop. The hallway feels narrower tonight.",
+      "She tells herself she is just hungry. The walk is becoming a habit she does not name."
+    ],
     analysis: "The film builds emotion through repetition instead of direct confession. Small routines, like buying noodles or passing someone in the hallway, become charged because they keep happening at the edge of something unsaid."
   },
   {
     id: 3,
+    kind: 'cheongsam',
     title: "The Cheongsam Pattern",
     img: "assets/cheongsam.png",
-    represents: "Elegance, restraint, and the pressure to stay composed.",
-    poem: "The pattern changes, but her posture does not. Each dress marks time without needing to explain what she feels.",
+    poemFirst: "The pattern changes, but her posture does not.",
+    poemSecond: "Each dress marks time without needing to explain what she feels.",
     analysis: "Su's cheongsams are beautiful, but they also suggest control and restriction. They make her emotions visible through style, color, and repetition, even when she says very little out loud."
   },
   {
     id: 4,
+    kind: 'key',
     title: "The Hotel Key Marked 2046",
     img: "assets/key-2046.png",
-    represents: "A private room outside the apartment's gossip and surveillance.",
     poem: "The key does not guarantee anything. It only opens a space where Chow and Su can be alone, and that possibility is already dangerous.",
+    enter: "You step inside. The room is quieter than the hallway. Nothing has to happen here. That is exactly why it matters.",
+    turnAway: "You stay in the hallway. The door does not close. It just waits, the way it always does.",
     analysis: "Room 2046 gives them privacy, but it also creates an ethical tension. They want a space away from everyone else, but they are also trying not to become like their spouses."
   },
   {
     id: 5,
+    kind: 'clock',
     title: "The Clock That Misses Them",
     img: "assets/clock.png",
-    represents: "Delay, bad timing, and arriving too late.",
     poem: "The clock keeps moving, but never in their favor. Every moment seems to arrive just before or just after the one they needed.",
     analysis: "The film often skips the moments we expect to see and leaves us with what comes after. This makes time feel fragmented, like the relationship is remembered through hesitation, delay, and missed chances."
   },
   {
     id: 6,
+    kind: 'cigarette',
     title: "The Lipstick-Stained Cigarette",
     img: "assets/cigarette.png",
-    represents: "Su's silent visit to Chow's apartment in Singapore.",
     poem: "She leaves no message, only ash. The cigarette is how Chow realizes she was there after she has already gone.",
     analysis: "This object turns absence into something physical. Wong makes one small detail carry the weight of a missed encounter, which fits the film's larger pattern of feelings being discovered too late."
   }
 ];
 
+const byId = id => ARTIFACTS.find(a => a.id === id);
+
 /* ============================================================
    STATE
 ============================================================ */
-const viewed = new Set();
+const state = {
+  unlocked: new Set([1]),
+  completed: new Set(),
+  noodleVisits: 0,
+  keyChoice: null,
+  cheongsamRevealed: false,
+  cigaretteRevealed: false,
+  sealed: false
+};
+
+const TOTAL = 7;
+
+/* ============================================================
+   DOM REFS
+============================================================ */
 const grid = document.getElementById('archive-grid');
 const modal = document.getElementById('modal');
 const modalClose = document.getElementById('modal-close');
+const modalImgWrap = document.getElementById('modal-img-wrap');
 const modalImg = document.getElementById('modal-img');
-const modalNum = document.getElementById('modal-num');
-const modalTitle = document.getElementById('modal-title');
-const modalRep = document.getElementById('modal-rep');
-const modalPoem = document.getElementById('modal-poem');
-const modalAnalysis = document.getElementById('modal-analysis');
+const modalContent = document.getElementById('modal-content');
+const counterText = document.getElementById('counter-text');
+const counterFill = document.getElementById('counter-fill');
+const sealSection = document.getElementById('seal');
+const sealForm = document.getElementById('seal-form');
+const sealInput = document.getElementById('seal-input');
+const sealBtn = document.getElementById('seal-btn');
+const sealLockedMsg = document.getElementById('seal-locked-msg');
+const sealResult = document.getElementById('seal-result');
+const sealImgWrap = document.getElementById('seal-img-wrap');
+const sealFinal = document.getElementById('seal-final');
+const statementSection = document.getElementById('statement');
 
 /* ============================================================
-   RENDER ARCHIVE
+   AMBIENT TEXT
 ============================================================ */
-ARTIFACTS.forEach(a => {
-  const card = document.createElement('button');
-  card.type = 'button';
-  card.className = 'artifact';
-  card.setAttribute('data-id', a.id);
-  card.innerHTML = `
-    <div class="artifact-img-wrap">
-      <span class="artifact-num">№ ${String(a.id).padStart(2,'0')}</span>
-      <img src="${a.img}" alt="${a.title}" loading="lazy" />
-    </div>
-    <div class="artifact-body">
-      <h3 class="artifact-title">${a.title}</h3>
-      <p class="artifact-rep">${a.represents}</p>
-      <div class="artifact-open">Open the file →</div>
-    </div>
-  `;
-  card.addEventListener('click', () => openModal(a));
-  grid.appendChild(card);
-});
+function showAmbient(text, opts = {}) {
+  const el = document.createElement('div');
+  el.className = 'ambient-text';
+  el.textContent = text;
+  const x = opts.x ?? (20 + Math.random() * 60);
+  const y = opts.y ?? (30 + Math.random() * 35);
+  el.style.left = x + '%';
+  el.style.top = y + '%';
+  if (opts.dur) el.style.animationDuration = opts.dur + 'ms';
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), opts.dur ?? 4500);
+}
+
+function ambientSequence(lines, gap = 900, startDelay = 200) {
+  lines.forEach((line, i) => {
+    setTimeout(() => showAmbient(line), startDelay + i * gap);
+  });
+}
 
 /* ============================================================
-   MODAL
+   COUNTER
 ============================================================ */
-function openModal(a) {
+function updateCounter() {
+  const n = state.completed.size + (state.sealed ? 1 : 0);
+  counterText.textContent = `Fragments withheld · ${n} / ${TOTAL}`;
+  counterFill.style.width = (n / TOTAL * 100) + '%';
+}
+
+/* ============================================================
+   GRID RENDER
+============================================================ */
+function renderGrid() {
+  grid.innerHTML = '';
+  ARTIFACTS.forEach(a => {
+    const card = document.createElement('button');
+    card.type = 'button';
+    card.className = 'artifact';
+    card.setAttribute('data-id', a.id);
+
+    const status = a.id === 6 && !state.cigaretteRevealed
+      ? '' // hidden entirely
+      : (state.completed.has(a.id) ? '✓ kept' : (state.unlocked.has(a.id) ? 'open' : 'not yet'));
+
+    card.innerHTML = `
+      <div class="artifact-img-wrap">
+        <span class="artifact-num">№ ${String(a.id).padStart(2,'0')}</span>
+        ${status ? `<span class="artifact-status">${status}</span>` : ''}
+        <img src="${a.img}" alt="${a.title}" loading="lazy" />
+      </div>
+      <div class="artifact-body">
+        <h3 class="artifact-title">${a.title}</h3>
+        <p class="artifact-rep">${shortRepFor(a)}</p>
+        <div class="artifact-open">${state.unlocked.has(a.id) ? 'Open →' : 'Sealed for now'}</div>
+      </div>
+    `;
+
+    if (a.id === 6 && !state.cigaretteRevealed) {
+      card.classList.add('hidden');
+    } else if (state.unlocked.has(a.id)) {
+      card.classList.add('unlocked');
+    } else {
+      card.classList.add('locked');
+    }
+    if (state.completed.has(a.id)) card.classList.add('completed');
+
+    card.addEventListener('click', () => {
+      if (a.id === 6 && !state.cigaretteRevealed) return;
+      if (!state.unlocked.has(a.id)) {
+        showAmbient('not yet', { x: 50, y: 55, dur: 2000 });
+        return;
+      }
+      openModal(a.id);
+    });
+    grid.appendChild(card);
+  });
+}
+
+function shortRepFor(a) {
+  const reps = {
+    1: "The cramped apartment world where privacy barely exists.",
+    2: "Routine, loneliness, and the walks that keep happening.",
+    3: "Elegance, restraint, and the pressure to stay composed.",
+    4: "A private room outside the apartment's gossip.",
+    5: "Delay, bad timing, and arriving too late.",
+    6: "Su's silent visit to Chow's apartment in Singapore."
+  };
+  return reps[a.id] || '';
+}
+
+/* ============================================================
+   MODAL — frame + per-artifact body
+============================================================ */
+function openModal(id) {
+  const a = byId(id);
   modalImg.src = a.img;
   modalImg.alt = a.title;
-  modalNum.textContent = `№ ${String(a.id).padStart(2,'0')} · Artifact`;
-  modalTitle.textContent = a.title;
-  modalRep.textContent = a.represents;
-  modalPoem.textContent = a.poem;
-  modalAnalysis.textContent = a.analysis;
+  modalImgWrap.classList.remove('dim');
+  modalContent.innerHTML = '';
+
+  const header = document.createElement('div');
+  header.innerHTML = `
+    <div class="modal-num">№ ${String(a.id).padStart(2,'0')} · Artifact</div>
+    <h3 class="modal-title">${a.title}</h3>
+  `;
+  modalContent.appendChild(header);
+
+  // Per-artifact interaction
+  renderInteraction(a);
 
   modal.classList.add('open');
   modal.setAttribute('aria-hidden', 'false');
   document.body.style.overflow = 'hidden';
+}
 
-  // mark viewed
-  if (!viewed.has(a.id)) {
-    viewed.add(a.id);
-    const card = document.querySelector(`.artifact[data-id="${a.id}"]`);
-    if (card) card.classList.add('viewed');
-    updateSealLock();
+function appendPoem(text, options = {}) {
+  const wrap = document.createElement('div');
+  wrap.innerHTML = `<div class="modal-section-h">Fragment</div><p class="modal-poem">${text}</p>`;
+  modalContent.appendChild(wrap);
+  return wrap.querySelector('.modal-poem');
+}
+
+function appendReadNote(analysis) {
+  const wrap = document.createElement('div');
+  wrap.className = 'modal-analysis-wrap';
+  wrap.innerHTML = `
+    <button type="button" class="read-note-btn">Read the note</button>
+    <p class="modal-analysis">${analysis}</p>
+  `;
+  modalContent.appendChild(wrap);
+  const btn = wrap.querySelector('.read-note-btn');
+  const note = wrap.querySelector('.modal-analysis');
+  btn.addEventListener('click', () => {
+    if (note.classList.contains('open')) {
+      note.classList.remove('open');
+      btn.textContent = 'Read the note';
+    } else {
+      note.classList.add('open');
+      btn.textContent = 'Close the note';
+    }
+  });
+}
+
+/* ============================================================
+   PER-ARTIFACT INTERACTIONS
+============================================================ */
+function renderInteraction(a) {
+  switch (a.kind) {
+    case 'hallway':   return renderHallway(a);
+    case 'noodles':   return renderNoodles(a);
+    case 'cheongsam': return renderCheongsam(a);
+    case 'key':       return renderKey(a);
+    case 'clock':     return renderClock(a);
+    case 'cigarette': return renderCigarette(a);
   }
 }
 
+/* ----- HALLWAY ----- */
+function renderHallway(a) {
+  // Watched-overlay covers the image with floating ambient lines for ~3.5s
+  modalImgWrap.classList.add('dim');
+  const overlay = document.createElement('div');
+  overlay.className = 'watched-overlay';
+  overlay.innerHTML = `<div class="watched-overlay-inner"></div>`;
+  modalImgWrap.appendChild(overlay);
+
+  const lines = ['footsteps in the hall', 'a door not quite closed', 'someone passes', 'someone might see'];
+  const inner = overlay.querySelector('.watched-overlay-inner');
+  lines.forEach((text, i) => {
+    setTimeout(() => {
+      const el = document.createElement('div');
+      el.className = 'watched-line';
+      el.textContent = text;
+      el.style.left = (15 + Math.random() * 55) + '%';
+      el.style.top = (25 + Math.random() * 45) + '%';
+      inner.appendChild(el);
+      setTimeout(() => el.remove(), 3400);
+    }, 200 + i * 700);
+  });
+
+  setTimeout(() => {
+    overlay.classList.add('fade');
+    modalImgWrap.classList.remove('dim');
+    setTimeout(() => overlay.remove(), 1300);
+  }, 3000);
+
+  setTimeout(() => {
+    appendPoem(a.poem);
+    appendReadNote(a.analysis);
+    complete(a.id);
+  }, 3300);
+}
+
+/* ----- NOODLES ----- */
+function renderNoodles(a) {
+  const variants = a.poemVariants;
+  const ix = Math.min(state.noodleVisits, variants.length - 1);
+  const poem = appendPoem(variants[ix]);
+
+  const counter = document.createElement('div');
+  counter.className = 'walk-counter';
+  counter.textContent = `Walk · ${state.noodleVisits + 1} of ${variants.length}`;
+  modalContent.appendChild(counter);
+
+  const btnWrap = document.createElement('div');
+  btnWrap.style.marginTop = '1rem';
+  modalContent.appendChild(btnWrap);
+
+  const walkBtn = document.createElement('button');
+  walkBtn.className = 'interact-btn';
+  walkBtn.type = 'button';
+  walkBtn.textContent = 'Walk again';
+  btnWrap.appendChild(walkBtn);
+
+  walkBtn.addEventListener('click', () => {
+    state.noodleVisits = Math.min(state.noodleVisits + 1, variants.length - 1);
+    poem.style.opacity = '0';
+    setTimeout(() => {
+      poem.textContent = variants[state.noodleVisits];
+      poem.style.opacity = '1';
+    }, 400);
+    counter.textContent = `Walk · ${state.noodleVisits + 1} of ${variants.length}`;
+    showAmbient('the same walk again', { x: 60, y: 70, dur: 3000 });
+
+    if (state.noodleVisits >= variants.length - 1) {
+      walkBtn.disabled = true;
+      walkBtn.textContent = 'The walk ends here';
+      // Reveal the analysis option only after the user has repeated
+      if (!modalContent.querySelector('.read-note-btn')) {
+        appendReadNote(a.analysis);
+      }
+      complete(a.id);
+    }
+  });
+
+  // After enough walks, allow reading the note
+  if (state.noodleVisits >= variants.length - 1) {
+    appendReadNote(a.analysis);
+    complete(a.id);
+  }
+}
+
+/* ----- CHEONGSAM ----- */
+function renderCheongsam(a) {
+  const wrap = document.createElement('div');
+  wrap.innerHTML = `<div class="modal-section-h">Fragment</div>
+    <p class="modal-poem">
+      ${a.poemFirst}
+      <span class="later" id="cheongsam-later">${a.poemSecond}</span>
+    </p>`;
+  modalContent.appendChild(wrap);
+
+  // Start dimmed
+  modalImgWrap.classList.add('dim');
+  modalImgWrap.style.transition = 'filter 1.6s ease';
+
+  const reveal = document.createElement('button');
+  reveal.className = 'interact-btn primary';
+  reveal.type = 'button';
+  reveal.textContent = 'Reveal what is left';
+  reveal.style.marginTop = '0.6rem';
+  modalContent.appendChild(reveal);
+
+  reveal.addEventListener('click', () => {
+    const later = document.getElementById('cheongsam-later');
+    if (later) later.classList.add('show');
+    modalImgWrap.classList.remove('dim');
+    reveal.disabled = true;
+    reveal.textContent = 'The rest is shown';
+    state.cheongsamRevealed = true;
+    setTimeout(() => {
+      appendReadNote(a.analysis);
+      complete(a.id);
+    }, 600);
+  });
+}
+
+/* ----- KEY ----- */
+function renderKey(a) {
+  appendPoem(a.poem);
+
+  const prompt = document.createElement('p');
+  prompt.className = 'key-prompt';
+  prompt.textContent = 'You are standing in the hallway. The door is not locked.';
+  modalContent.appendChild(prompt);
+
+  const choices = document.createElement('div');
+  choices.style.marginTop = '0.4rem';
+  modalContent.appendChild(choices);
+
+  const enter = document.createElement('button');
+  enter.className = 'interact-btn primary';
+  enter.type = 'button';
+  enter.textContent = 'Enter the room';
+  choices.appendChild(enter);
+
+  const turn = document.createElement('button');
+  turn.className = 'interact-btn';
+  turn.type = 'button';
+  turn.textContent = 'Turn away';
+  choices.appendChild(turn);
+
+  function pick(choice) {
+    state.keyChoice = choice;
+    choices.remove();
+    prompt.remove();
+    const response = document.createElement('p');
+    response.className = 'modal-poem';
+    response.style.borderLeftColor = choice === 'enter' ? 'var(--gold)' : 'var(--ash)';
+    response.textContent = choice === 'enter' ? a.enter : a.turnAway;
+    modalContent.appendChild(response);
+    showAmbient(choice === 'enter' ? 'almost' : 'not yet', { x: 55, y: 65, dur: 3000 });
+    setTimeout(() => {
+      appendReadNote(a.analysis);
+      complete(a.id);
+    }, 600);
+  }
+
+  enter.addEventListener('click', () => pick('enter'));
+  turn.addEventListener('click', () => pick('turnAway'));
+}
+
+/* ----- CLOCK ----- */
+function renderClock(a) {
+  const wait = document.createElement('div');
+  wait.className = 'clock-wait';
+  wait.innerHTML = `
+    <svg class="clock-svg" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="44" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.6"/>
+      <circle cx="50" cy="50" r="2" fill="currentColor"/>
+      <line class="clock-hand" x1="50" y1="50" x2="50" y2="14"
+            stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+    </svg>
+    <div class="clock-status" id="clock-status">not yet</div>
+  `;
+  modalContent.appendChild(wait);
+
+  modalImgWrap.classList.add('dim');
+
+  const status = wait.querySelector('#clock-status');
+  const stages = [
+    { t: 1500, text: 'too early' },
+    { t: 3000, text: 'almost' },
+    { t: 4500, text: 'still waiting' }
+  ];
+  stages.forEach(s => setTimeout(() => {
+    status.style.opacity = '0';
+    setTimeout(() => {
+      status.textContent = s.text;
+      status.style.opacity = '1';
+    }, 400);
+  }, s.t));
+
+  setTimeout(() => {
+    status.style.opacity = '0';
+    setTimeout(() => {
+      wait.remove();
+      modalImgWrap.classList.remove('dim');
+      appendPoem(a.poem);
+      appendReadNote(a.analysis);
+      complete(a.id);
+    }, 600);
+  }, 6000);
+}
+
+/* ----- CIGARETTE ----- */
+function renderCigarette(a) {
+  appendPoem(a.poem);
+  appendReadNote(a.analysis);
+  complete(a.id);
+}
+
+/* ============================================================
+   COMPLETION + UNLOCKING
+============================================================ */
+function complete(id) {
+  if (state.completed.has(id)) return;
+  state.completed.add(id);
+
+  const card = document.querySelector(`.artifact[data-id="${id}"]`);
+  if (card) {
+    card.classList.add('completed');
+    const status = card.querySelector('.artifact-status');
+    if (status) status.textContent = '✓ kept';
+  }
+
+  updateCounter();
+
+  // Sequential unlocking
+  if (id === 1) unlock(2);
+  else if (id === 2) unlock(3);
+  else if (id === 3) unlock(4);
+  else if (id === 4) unlock(5);
+  // id === 5 (clock) does not unlock cigarette directly — it unlocks on modal close
+  // id === 6 (cigarette) unlocks the seal
+  else if (id === 6) unlockSeal();
+}
+
+function unlock(id) {
+  if (state.unlocked.has(id)) return;
+  state.unlocked.add(id);
+  const card = document.querySelector(`.artifact[data-id="${id}"]`);
+  if (card) {
+    card.classList.remove('locked');
+    card.classList.add('unlocked');
+    const status = card.querySelector('.artifact-status');
+    if (status) status.textContent = 'open';
+    const open = card.querySelector('.artifact-open');
+    if (open) open.textContent = 'Open →';
+  }
+}
+
+function unlockSeal() {
+  sealSection.classList.remove('locked');
+  sealInput.disabled = false;
+  sealBtn.disabled = false;
+  sealLockedMsg.innerHTML = 'After seeing the artifacts, you can leave something unsaid here.<br/>Type a secret, seal it, and it will disappear.';
+}
+
+/* ============================================================
+   MODAL CLOSE — handles cigarette reveal trigger
+============================================================ */
 function closeModal() {
+  // Remember which artifact was open before clearing
+  const openId = (() => {
+    const numEl = modalContent.querySelector('.modal-num');
+    if (!numEl) return null;
+    const m = numEl.textContent.match(/№\s*(\d+)/);
+    return m ? parseInt(m[1], 10) : null;
+  })();
+
   modal.classList.remove('open');
   modal.setAttribute('aria-hidden', 'true');
   document.body.style.overflow = '';
+
+  // Trigger the cigarette reveal after the user closes the clock modal
+  if (openId === 5 && state.completed.has(5) && !state.cigaretteRevealed) {
+    setTimeout(() => triggerCigaretteReveal(), 2400);
+  }
 }
 
 modalClose.addEventListener('click', closeModal);
@@ -1021,29 +1654,65 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
 });
 
-/* ============================================================
-   SEAL LOGIC
-============================================================ */
-const sealForm = document.getElementById('seal-form');
-const sealInput = document.getElementById('seal-input');
-const sealBtn = document.getElementById('seal-btn');
-const sealLockedMsg = document.getElementById('seal-locked-msg');
-const sealProgress = document.getElementById('seal-progress');
-const sealResult = document.getElementById('seal-result');
-const sealImgWrap = document.getElementById('seal-img-wrap');
-const sealFinal = document.getElementById('seal-final');
+function triggerCigaretteReveal() {
+  if (state.cigaretteRevealed) return;
+  showAmbient('did you miss something?', { x: 50, y: 30, dur: 4500 });
+  setTimeout(() => showAmbient('something was here', { x: 60, y: 50, dur: 4000 }), 1500);
 
-function updateSealLock() {
-  const n = viewed.size;
-  sealProgress.textContent = `${n} / 6 artifacts viewed`;
-  if (n >= 6) {
-    sealForm.classList.remove('disabled');
-    sealInput.disabled = false;
-    sealBtn.disabled = false;
-    sealLockedMsg.innerHTML = 'After seeing the artifacts, you can leave something unsaid here.<br/>Type a secret, seal it, and it will disappear.';
-  }
+  setTimeout(() => {
+    state.cigaretteRevealed = true;
+    state.unlocked.add(6);
+    const card = document.querySelector(`.artifact[data-id="6"]`);
+    if (card) {
+      card.classList.remove('hidden');
+      card.classList.remove('locked');
+      card.classList.add('unlocked', 'appearing');
+      const status = card.querySelector('.artifact-status');
+      if (!status) {
+        const wrap = card.querySelector('.artifact-img-wrap');
+        const s = document.createElement('span');
+        s.className = 'artifact-status';
+        s.textContent = 'noticed';
+        wrap.appendChild(s);
+      } else {
+        status.textContent = 'noticed';
+      }
+      const open = card.querySelector('.artifact-open');
+      if (open) open.textContent = 'Open →';
+      // Nudge attention upward
+      card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }, 3200);
 }
 
+/* ============================================================
+   AMBIENT MICRO-TEXT (random light triggers)
+============================================================ */
+const passingPhrases = [
+  'footsteps in the hall',
+  'not here',
+  'someone might see',
+  'too late',
+  'almost',
+  'no message left',
+  'nothing happened, but everything changed'
+];
+
+let lastAmbientAt = 0;
+window.addEventListener('scroll', () => {
+  const now = Date.now();
+  if (now - lastAmbientAt < 9000) return;
+  if (modal.classList.contains('open')) return;
+  if (Math.random() < 0.35) {
+    const phrase = passingPhrases[Math.floor(Math.random() * passingPhrases.length)];
+    showAmbient(phrase, { dur: 4000 });
+    lastAmbientAt = now;
+  }
+}, { passive: true });
+
+/* ============================================================
+   SEAL SECRET LOGIC
+============================================================ */
 sealForm.addEventListener('submit', e => {
   e.preventDefault();
   const text = sealInput.value.trim();
@@ -1052,12 +1721,11 @@ sealForm.addEventListener('submit', e => {
 });
 
 function sealSecret(text) {
-  // Lock the form
   sealInput.disabled = true;
   sealBtn.disabled = true;
-  sealForm.classList.add('disabled');
+  sealForm.style.opacity = '0.4';
+  sealForm.style.pointerEvents = 'none';
 
-  // Render the user's text into the result area, then vanish it
   sealResult.innerHTML = '';
   const span = document.createElement('div');
   span.style.fontFamily = "'Cormorant Garamond', serif";
@@ -1073,7 +1741,6 @@ function sealSecret(text) {
   span.textContent = text;
   sealResult.appendChild(span);
 
-  // Drift fragments of the text upward as it fades
   const words = text.split(/\s+/).filter(Boolean).slice(0, 6);
   words.forEach((w, i) => {
     setTimeout(() => {
@@ -1087,26 +1754,31 @@ function sealSecret(text) {
     }, 400 + i * 250);
   });
 
-  // Vanish the whole text
   setTimeout(() => span.classList.add('vanish'), 800);
   setTimeout(() => {
     sealInput.value = '';
     span.remove();
   }, 3400);
 
-  // Reveal the sealed image + final line
-  setTimeout(() => sealImgWrap.classList.add('show'), 2200);
-  setTimeout(() => sealFinal.classList.add('show'), 3400);
+  setTimeout(() => sealImgWrap.classList.add('show'), 1800);
+  setTimeout(() => sealImgWrap.classList.add('sealing'), 3000);
+  setTimeout(() => sealFinal.classList.add('show'), 4000);
 
-  // Update the locked message
   setTimeout(() => {
     sealLockedMsg.innerHTML = 'Your secret is gone from this page.';
   }, 3600);
+
+  // Update state + counter
+  setTimeout(() => {
+    state.sealed = true;
+    updateCounter();
+    // Reveal artist statement
+    statementSection.classList.remove('locked');
+  }, 4500);
 }
 
 /* ============================================================
-   AMBIENT AUDIO (procedural — Web Audio API, no external files)
-   Subtle rain hiss + low hum + faint clock tick
+   AMBIENT AUDIO (procedural)
 ============================================================ */
 const audioBtn = document.getElementById('audio-toggle');
 let audioCtx = null;
@@ -1117,18 +1789,14 @@ function startAmbience() {
   if (audioCtx) return;
   try {
     audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-  } catch (err) {
-    return;
-  }
+  } catch (err) { return; }
   const ctx = audioCtx;
 
-  // Master gain
   const master = ctx.createGain();
   master.gain.value = 0;
   master.connect(ctx.destination);
   master.gain.linearRampToValueAtTime(0.18, ctx.currentTime + 2.5);
 
-  // 1. Pink-ish noise for rain/hiss
   const bufferSize = 2 * ctx.sampleRate;
   const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
   const data = noiseBuffer.getChannelData(0);
@@ -1154,7 +1822,6 @@ function startAmbience() {
   noise.connect(noiseFilter).connect(noiseGain).connect(master);
   noise.start();
 
-  // 2. Low room hum
   const hum = ctx.createOscillator();
   hum.type = 'sine';
   hum.frequency.value = 55;
@@ -1163,7 +1830,6 @@ function startAmbience() {
   hum.connect(humGain).connect(master);
   hum.start();
 
-  // 3. Faint clock tick every ~1.1s
   const tickInterval = setInterval(() => {
     if (!audioOn) return;
     const t = ctx.currentTime;
@@ -1208,6 +1874,12 @@ audioBtn.addEventListener('click', () => {
     audioBtn.textContent = '♪ Ambience: off';
   }
 });
+
+/* ============================================================
+   INIT
+============================================================ */
+renderGrid();
+updateCounter();
 </script>
 
 </body>
